@@ -29,8 +29,7 @@
                     <% Patient p = (Patient) request.getAttribute("patient");
                     String param = (String) request.getAttribute("param");%>
 
-                    <% if(param != null) { %>
-
+                    <% if(param == null) { %>
                     <h1>Ajouter un patient</h1>
                     <p>Remplissez les informations du nouveau patient.</p>
 

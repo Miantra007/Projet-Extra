@@ -6,6 +6,7 @@ import org.springframework.context.ApplicationContext;
 
 import mg.itu.miantra.annotation.Controller;
 import mg.itu.miantra.annotation.Url;
+import mg.itu.miantra.annotation.WebApi;
 
 import service.PatientService;
 import util.ModelAndView;
@@ -80,4 +81,10 @@ public class PatientController {
         return mv;
     }
 
+    @Url(value = "/api/patients", method = "GET")
+    @WebApi
+    public List<Patient> getAllPatients(ApplicationContext springContext) {
+        PatientService patientService = springContext.getBean(PatientService.class);
+        return patientService.lister();
+    }
 }
