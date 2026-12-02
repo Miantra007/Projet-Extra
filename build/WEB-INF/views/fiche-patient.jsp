@@ -63,6 +63,15 @@
                                 <%= patient.getSexe().getLibelle() %>
                             </span>
                         </div>
+                        <div class="information-item">
+                            <h3>QR Code du patient</h3>
+                            <img
+                            src="http://localhost:8081/patients/<%= patient.getId() %>/qrcode/<%= patient.getId() %>-qrcode.jpeg"
+                            alt="QR Code du patient"
+                            width="200"
+                            height="200"
+                            />
+                        </div>
 
                         <div class="information-item">
                             <span class="information-label">État civil</span>
