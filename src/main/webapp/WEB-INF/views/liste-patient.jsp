@@ -12,6 +12,7 @@
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/header.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/sidebar.css">
         <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/liste-patient.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     </head>
 
     <body>
@@ -35,6 +36,8 @@
                                 <th>Prénom</th>
                                 <th>Sexe</th>
                                 <th>État civil</th>
+                                <th>Action</th>
+
                             </tr>
                         </thead>
 
@@ -54,6 +57,16 @@
                                     <td><%= p.getPrenom() %></td>
                                     <td><%= p.getSexe().getLibelle() %></td>
                                     <td><%= p.getEtatCivil().getLibelle() %></td>
+                                    <td><a href="${pageContext.request.contextPath}/supprimerPatient?id=<%= p.getId() %>"
+                                        title="Supprimer"
+                                        style="color: red; margin-right:20px ">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                    <a href="${pageContext.request.contextPath}/ajoutPatient?id=<%= p.getId() %>&param=modif"
+                                        title="Modifier"
+                                        style="color: #007bff;">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a></td>
                                 </tr>
                                 <% } %>
                             </tbody>
