@@ -13,6 +13,7 @@ import util.ModelAndView;
 import model.Patient;
 import repository.EtatCivilRepository;
 import repository.SexeRepository;
+import messageBroker.Producer;
 
 @Controller
 public class PatientController {
@@ -46,7 +47,12 @@ public class PatientController {
     public ModelAndView enregistrerPatient(ApplicationContext springContext, Patient p) {
         ModelAndView mv = new ModelAndView("liste-patient");
         PatientService patientService = springContext.getBean(PatientService.class);
-        patientService.enregistrer(p);
+        Patient patientEnregistre = patientService.enregistrer(p);
+        int id = patientEnregistre.getId();
+
+        // Envoyer l'ID à RabbitMQ
+        Producer.envoyerPatient(id);
+
         List<Patient> patients = patientService.lister();
         mv.addObject("patients", patients);
         return mv;
