@@ -14,13 +14,10 @@ public class Producer {
     public static void envoyerPatient(int idPatient) {
 
         ConnectionFactory factory = new ConnectionFactory();
-
         factory.setHost("localhost");
         factory.setPort(5672);
-
-        // Identifiants RabbitMQ
-        factory.setUsername("miantra");
-        factory.setPassword("MonMotDePasse123");
+        factory.setUsername(System.getenv("RABBITMQ_USER"));
+        factory.setPassword(System.getenv("RABBITMQ_PASSWORD"));
 
         try (
                 Connection connection = factory.newConnection();

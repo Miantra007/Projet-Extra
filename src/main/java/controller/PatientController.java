@@ -44,8 +44,7 @@ public class PatientController {
     }
 
     @Url(value = "/enregisterPatient", method = "POST")
-    public ModelAndView enregistrerPatient(ApplicationContext springContext, Patient p) {
-        ModelAndView mv = new ModelAndView("liste-patient");
+    public String enregistrerPatient(ApplicationContext springContext, Patient p) {
         PatientService patientService = springContext.getBean(PatientService.class);
         Patient patientEnregistre = patientService.enregistrer(p);
         int id = patientEnregistre.getId();
@@ -53,9 +52,7 @@ public class PatientController {
         // Envoyer l'ID à RabbitMQ
         Producer.envoyerPatient(id);
 
-        List<Patient> patients = patientService.lister();
-        mv.addObject("patients", patients);
-        return mv;
+        return "redirect:/";
     }
 
     @Url(value = "/fichePatient", method = "GET")
@@ -68,23 +65,17 @@ public class PatientController {
     }
 
     @Url(value = "/supprimerPatient", method = "GET")
-    public ModelAndView supprimerPatient(ApplicationContext springContext, int id) {
-        ModelAndView mv = new ModelAndView("liste-patient");
+    public String supprimerPatient(ApplicationContext springContext, int id) {
         PatientService patientService = springContext.getBean(PatientService.class);
         patientService.supprimer(id);
-        List<Patient> patients = patientService.lister();
-        mv.addObject("patients", patients);
-        return mv;
+        return "redirect:/";
     }
 
     @Url(value = "/modifierPatient", method = "POST")
-    public ModelAndView modifierPatient(ApplicationContext springContext, Patient p) {
-        ModelAndView mv = new ModelAndView("liste-patient");
+    public String modifierPatient(ApplicationContext springContext, Patient p) {
         PatientService patientService = springContext.getBean(PatientService.class);
-        Patient pt = patientService.enregistrer(p);
-        List<Patient> patients = patientService.lister();
-        mv.addObject("patients", patients);
-        return mv;
+        patientService.enregistrer(p);
+        return "redirect:/";
     }
 
     @Url(value = "/api/patients", method = "GET")
