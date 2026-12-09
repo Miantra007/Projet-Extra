@@ -1,5 +1,10 @@
 package controller;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.context.ApplicationContext;
@@ -67,8 +72,27 @@ public class PatientController {
     @Url(value = "/supprimerPatient", method = "GET")
     public String supprimerPatient(ApplicationContext springContext, int id) {
         PatientService patientService = springContext.getBean(PatientService.class);
-        patientService.supprimer(id);
-        return "redirect:/";
+        Path dossier = Paths.get("/usr/local/cdn/patients/" + id);
+        try {
+            if (Files.exists(dossier)) {
+                try (java.util.stream.Stream<Path> chemins = Files.walk(dossier)) {
+
+                    chemins.sorted(Comparator.reverseOrder())
+                            .forEach(chemin -> {
+                                try {
+                                    Files.delete(chemin);
+                                } catch (IOException e) {
+                                    throw new RuntimeException(e);
+                                }
+                            });
+                }
+            }
+            patientService.supprimer(id);
+            return "redirect:/";
+        } catch (Exception e) {
+            return "redirect:/";
+
+        }
     }
 
     @Url(value = "/modifierPatient", method = "POST")
