@@ -1,5 +1,10 @@
 package controller;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.context.ApplicationContext;
@@ -13,6 +18,7 @@ import util.ModelAndView;
 import model.Patient;
 import repository.EtatCivilRepository;
 import repository.SexeRepository;
+import messageBroker.Producer;
 
 @Controller
 public class PatientController {
@@ -43,13 +49,15 @@ public class PatientController {
     }
 
     @Url(value = "/enregisterPatient", method = "POST")
-    public ModelAndView enregistrerPatient(ApplicationContext springContext, Patient p) {
-        ModelAndView mv = new ModelAndView("liste-patient");
+    public String enregistrerPatient(ApplicationContext springContext, Patient p) {
         PatientService patientService = springContext.getBean(PatientService.class);
-        patientService.enregistrer(p);
-        List<Patient> patients = patientService.lister();
-        mv.addObject("patients", patients);
-        return mv;
+        Patient patientEnregistre = patientService.enregistrer(p);
+        int id = patientEnregistre.getId();
+
+        // Envoyer l'ID à RabbitMQ
+        Producer.envoyerPatient(id);
+
+        return "redirect:/";
     }
 
     @Url(value = "/fichePatient", method = "GET")
@@ -62,23 +70,36 @@ public class PatientController {
     }
 
     @Url(value = "/supprimerPatient", method = "GET")
-    public ModelAndView supprimerPatient(ApplicationContext springContext, int id) {
-        ModelAndView mv = new ModelAndView("liste-patient");
+    public String supprimerPatient(ApplicationContext springContext, int id) {
         PatientService patientService = springContext.getBean(PatientService.class);
-        patientService.supprimer(id);
-        List<Patient> patients = patientService.lister();
-        mv.addObject("patients", patients);
-        return mv;
+        Path dossier = Paths.get("/usr/local/cdn/patients/" + id);
+        try {
+            if (Files.exists(dossier)) {
+                try (java.util.stream.Stream<Path> chemins = Files.walk(dossier)) {
+
+                    chemins.sorted(Comparator.reverseOrder())
+                            .forEach(chemin -> {
+                                try {
+                                    Files.delete(chemin);
+                                } catch (IOException e) {
+                                    throw new RuntimeException(e);
+                                }
+                            });
+                }
+            }
+            patientService.supprimer(id);
+            return "redirect:/";
+        } catch (Exception e) {
+            return "redirect:/";
+
+        }
     }
 
     @Url(value = "/modifierPatient", method = "POST")
-    public ModelAndView modifierPatient(ApplicationContext springContext, Patient p) {
-        ModelAndView mv = new ModelAndView("liste-patient");
+    public String modifierPatient(ApplicationContext springContext, Patient p) {
         PatientService patientService = springContext.getBean(PatientService.class);
-        Patient pt = patientService.enregistrer(p);
-        List<Patient> patients = patientService.lister();
-        mv.addObject("patients", patients);
-        return mv;
+        patientService.enregistrer(p);
+        return "redirect:/";
     }
 
     @Url(value = "/api/patients", method = "GET")
