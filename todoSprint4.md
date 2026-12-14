@@ -1,0 +1,5 @@
+- parametre et ordonnance
+- Le patient fait une consultation : docteur et hopital qui ont fait la consultation
+- table : patient , medecin , etablissement (hopital), consultation (id,patient,medecin,hopital,date,heure), medicament(nom,posologie(matin,midi,soir),duree)
+- une consultation -> parametre(temperature,tension arterielle(2 chiffres),pulsation,poids,age(calculer)) -> ordonnance
+- mise a jour fiche patient qrCode(lien en php appel url api) -> appel api(liste consultation,detail consultation)`

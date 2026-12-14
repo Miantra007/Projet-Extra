@@ -1,6 +1,7 @@
 package model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "patient")
@@ -11,21 +12,25 @@ public class Patient {
     @Column(name = "id")
     private int id;
 
-    @Column(name = "nom", length = 50)
+    @Column(name = "nom", nullable = false, length = 50)
     private String nom;
 
-    @Column(name = "prenom", length = 50)
+    @Column(name = "prenom", nullable = false, length = 50)
     private String prenom;
 
     @ManyToOne
-    @JoinColumn(name = "idEtatCivil")
+    @JoinColumn(name = "idEtatCivil", nullable = false)
     private EtatCivil etatCivil;
 
     @ManyToOne
-    @JoinColumn(name = "idSexe")
+    @JoinColumn(name = "idSexe", nullable = false)
     private Sexe sexe;
 
-    public Patient() {}
+    @Column(name = "dateNaissance", nullable = false)
+    private LocalDate dateNaissance;
+
+    public Patient() {
+    }
 
     public int getId() {
         return id;
@@ -61,5 +66,13 @@ public class Patient {
 
     public void setSexe(Sexe sexe) {
         this.sexe = sexe;
+    }
+
+    public LocalDate getDateNaissance() {
+        return dateNaissance;
+    }
+
+    public void setDateNaissance(LocalDate dateNaissance) {
+        this.dateNaissance = dateNaissance;
     }
 }
