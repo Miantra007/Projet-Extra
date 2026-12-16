@@ -1,5 +1,8 @@
 package repository;
 
-public class OrdonnanceRepository {
-    
+import model.Ordonnance;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrdonnanceRepository extends JpaRepository<Ordonnance, Integer> {
+
 }

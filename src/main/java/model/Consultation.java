@@ -31,7 +31,30 @@ public class Consultation {
     @Column(name = "heure", nullable = false)
     private LocalTime heure;
 
-    public Consultation() {}
+    @Transient
+    private Parametre parametre;
+
+    @Transient
+    private Ordonnance ordonnance;
+
+    public Consultation() {
+    }
+
+    public Ordonnance getOrdonnance() {
+        return ordonnance;
+    }
+
+    public void setOrdonnance(Ordonnance ordonnance) {
+        this.ordonnance = ordonnance;
+    }
+
+    public Parametre getParametre() {
+        return parametre;
+    }
+
+    public void setParametre(Parametre parametre) {
+        this.parametre = parametre;
+    }
 
     public int getId() {
         return id;

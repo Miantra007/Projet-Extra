@@ -1,7 +1,6 @@
 package model;
 
 import jakarta.persistence.*;
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "parametre")
@@ -16,8 +15,8 @@ public class Parametre {
     @JoinColumn(name = "idConsultation", nullable = false)
     private Consultation consultation;
 
-    @Column(name = "temperature", precision = 4, scale = 1)
-    private BigDecimal temperature;
+    @Column(name = "temperature", columnDefinition = "DECIMAL(4,1)")
+    private Double temperature;
 
     @Column(name = "tensionSystolique")
     private Integer tensionSystolique;
@@ -28,11 +27,11 @@ public class Parametre {
     @Column(name = "pulsation")
     private Integer pulsation;
 
-    @Column(name = "poids", precision = 5, scale = 2)
-    private BigDecimal poids;
+    @Column(name = "poids", columnDefinition = "DECIMAL(5,2)")
+    private Double poids;
 
-    @Column(name = "taille", precision = 5, scale = 2)
-    private BigDecimal taille;
+    @Column(name = "taille", columnDefinition = "DECIMAL(5,2)")
+    private Double taille;
 
     public Parametre() {
     }
@@ -49,11 +48,11 @@ public class Parametre {
         this.consultation = consultation;
     }
 
-    public BigDecimal getTemperature() {
+    public Double getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(BigDecimal temperature) {
+    public void setTemperature(Double temperature) {
         this.temperature = temperature;
     }
 
@@ -81,19 +80,19 @@ public class Parametre {
         this.pulsation = pulsation;
     }
 
-    public BigDecimal getPoids() {
+    public Double getPoids() {
         return poids;
     }
 
-    public void setPoids(BigDecimal poids) {
+    public void setPoids(Double poids) {
         this.poids = poids;
     }
 
-    public BigDecimal getTaille() {
+    public Double getTaille() {
         return taille;
     }
 
-    public void setTaille(BigDecimal taille) {
+    public void setTaille(Double taille) {
         this.taille = taille;
     }
 }

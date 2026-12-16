@@ -11,5 +11,13 @@
         <a href="${pageContext.request.contextPath}/ajoutPatient">
             Ajouter un patient
         </a>
+
+        <a href="${pageContext.request.contextPath}/ajoutConsultation">
+            Faire une consultation
+        </a>
+
+        <a href="${pageContext.request.contextPath}/consultations">
+            Liste consultation
+        </a>
     </nav>
 </aside>

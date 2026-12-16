@@ -2,6 +2,7 @@ package model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "ordonnance")
@@ -22,7 +23,18 @@ public class Ordonnance {
     @Column(name = "observation", columnDefinition = "TEXT")
     private String observation;
 
+    @Transient
+    private List<OrdonnanceDetails> details;
+
     public Ordonnance() {
+    }
+
+    public List<OrdonnanceDetails> getDetails() {
+        return details;
+    }
+
+    public void setDetails(List<OrdonnanceDetails> details) {
+        this.details = details;
     }
 
     public int getId() {
