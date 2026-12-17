@@ -56,8 +56,7 @@ public class Main {
                     int id = Integer.parseInt(message);
 
                     System.out.println("Patient reçu : " + id);
-
-                    String url = "http://localhost:8081/patient/" + id;
+                    String url = "http://192.168.43.114:8081/patient/" + id;
 
                     String dossier = "/usr/local/cdn/patients/" + id + "/qrcode";
 
